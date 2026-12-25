@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --surface: #ffffff; --surface-muted: #f4f8fc; --primary: #0f5c9e; --badge: #2563eb; --text: #0f172a; --muted: #475569; --border: #dbeafe; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-muted); color: var(--text); font-family: Arial, sans-serif; }
