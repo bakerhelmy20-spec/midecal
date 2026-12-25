@@ -1,5 +1,5 @@
-export interface StorageAdapter { get<T>(key: string): T | null; set<T>(key: string, value: T): void; remove(key: string): void; }
-export const localStorageAdapter: StorageAdapter = { get: <T>(key: string) => typeof window === 'undefined' ? null : JSON.parse(window.localStorage.getItem(key) ?? 'null') as T | null, set: <T>(key: string, value: T) => { if (typeof window !== 'undefined') window.localStorage.setItem(key, JSON.stringify(value)); }, remove: (key) => { if (typeof window !== 'undefined') window.localStorage.removeItem(key); } };
-export interface AuthProvider { signIn(): Promise<void>; signOut(): Promise<void>; }
-export interface UploadProvider { upload(file: File): Promise<string>; }
-export interface OCRProvider { extractText(file: File): Promise<string>; }
+import type { MedicalRecord } from '@/types/records';
+export const RECORDS_KEY='medical-records'; export interface StorageAdapter{get<T>(key:string):T|null;set<T>(key:string,value:T):void;remove(key:string):void}
+export const localStorageAdapter:StorageAdapter={get:<T>(key:string)=>{if(typeof window==='undefined')return null;try{return JSON.parse(window.localStorage.getItem(key)??'null') as T|null}catch{return null}},set:<T>(key:string,value:T)=>{if(typeof window!=='undefined')window.localStorage.setItem(key,JSON.stringify(value))},remove:key=>{if(typeof window!=='undefined')window.localStorage.removeItem(key)}};
+export function saveRecord(record:MedicalRecord){const current=localStorageAdapter.get<MedicalRecord[]>(RECORDS_KEY)??[];localStorageAdapter.set(RECORDS_KEY,[record,...current.filter(item=>item.id!==record.id)])}
+export interface AuthProvider{signIn():Promise<void>;signOut():Promise<void>} export interface UploadProvider{upload(file:File):Promise<string>} export interface OCRProvider{extractText(file:File):Promise<string>}
